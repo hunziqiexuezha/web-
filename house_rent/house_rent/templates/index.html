@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>房屋租赁数据展示</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #1d2b64 0%, #4a69bd 55%, #6a82fb 100%);
+            color: #2d3436;
+        }
+        .panel {
+            width: min(880px, 92vw);
+            padding: 56px 48px;
+            border-radius: 22px;
+            background: #fff;
+            box-shadow: 0 24px 60px rgba(15, 32, 80, .28);
+            text-align: center;
+        }
+        h1 { font-size: 32px; color: #1d2b64; letter-spacing: 2px; }
+        .subtitle { margin: 14px 0 42px; color: #718093; font-size: 15px; }
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .action {
+            padding: 28px 16px;
+            border: 1px solid #dce3f0;
+            border-radius: 16px;
+            background: #f7f9ff;
+        }
+        .action h2 { margin-bottom: 12px; font-size: 19px; color: #2f3b63; }
+        .action p { margin-bottom: 20px; color: #8390a6; font-size: 13px; }
+        button {
+            width: 100%;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 10px;
+            background: #4a69bd;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+        button:hover { background: #1d2b64; transform: translateY(-2px); }
+        @media (max-width: 720px) {
+            .panel { padding: 36px 22px; }
+            .actions { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main class="panel">
+        <h1>房屋租赁数据展示</h1>
+        <p class="subtitle">请选择要查看的数据内容</p>
+        <div class="actions">
+            <div class="action">
+                <h2>房源信息</h2>
+                <p>查看 house_info 表中的全部房源</p>
+                <form method="get" action="{{ url_for('houses') }}">
+                    <button type="submit">房源展示</button>
+                </form>
+            </div>
+            <div class="action">
+                <h2>推荐信息</h2>
+                <p>查看 house_recommend 表中的推荐房源</p>
+                <form method="get" action="{{ url_for('recommend') }}">
+                    <button type="submit">推荐展示</button>
+                </form>
+            </div>
+            <div class="action">
+                <h2>用户信息</h2>
+                <p>查看 user_info 表中的注册用户</p>
+                <form method="get" action="{{ url_for('users') }}">
+                    <button type="submit">用户信息</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
